@@ -1,5 +1,26 @@
 # Machine learning from scratch
 
+## How close are the NumPy implementations to scikit-learn?
+
+[Run the comparison](verify.py) on the 150 Iris observations. All three models use the first three standardized features. This is a numerical consistency check on the same inputs, so predictive generalization remains a separate question.
+
+| Check | Reference | Observed agreement |
+| --- | --- | ---: |
+| Petal width regression | LinearRegression | Max prediction difference < 10⁻¹² |
+| Versicolor vs rest | Unregularized logistic regression | Max probability difference < 10⁻⁶ |
+| Three clusters | KMeans with identical starting centers | Adjusted Rand index 1.000 |
+
+**Why compare assignments with ARI?** Two equivalent partitions can number their clusters differently. ARI is unaffected by that permutation. Reusing the same initial centers also keeps initialization from dominating the comparison.
+
+```sh
+python -m pip install -r requirements.txt
+python verify.py
+python taxi_regression.py
+python models.py
+```
+
+The reference environment uses Python 3.12. The checks also exercise extreme sigmoid inputs (−1000 and 1000). [See the separate held-out classification study](https://github.com/Turqan522/MachineLearning).
+
 ### From my taxi pricing notebook
 
 [Original notebook](https://github.com/Turqan522/MachineLearning/blob/main/Taxi_Price_pricing.ipynb) · [NumPy adaptation](taxi_regression.py)
@@ -24,3 +45,4 @@ python models.py
 The two regressions share one update because the derivative with respect to each score is prediction minus target for both losses. The intercept is the first weight.
 
 **Try it** — change the learning rate from 0.1 to 1 on the linear example. The steepest direction now overshoots the minimum. Standardize large inputs before fitting. K-means keeps an empty cluster's last center and can converge to a local minimum.
+
