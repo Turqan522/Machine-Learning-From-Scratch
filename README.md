@@ -1,5 +1,22 @@
 # Machine learning from scratch
 
+[**Live demo · Numerical model checks ↗**](https://turqan-data-lab.vercel.app/#ml)　·　[Full screenshot](demo.jpg)
+
+**Business problem** · Can an implementation be trusted when an apparently reasonable output hides an incorrect update?
+
+**My contribution** · I connected my taxi pricing notebook to numerical checks for regression and clustering. The implementation and documentation were developed with AI assistance.
+
+**System architecture** · Iris measurements → feature scaling → matching initialization → independent implementations → tolerance checks.
+
+<details>
+<summary>Demo screenshot, scope and next steps</summary>
+
+![Numerical model checks interactive demonstration](demo.jpg)
+
+The 150-row Iris study compares training predictions and partitions. It cannot estimate unseen-data accuracy. Next, stress-test rank-deficient matrices and feature-scale imbalance.
+
+</details>
+
 ## How close are the NumPy implementations to scikit-learn?
 
 [Run the comparison](verify.py) on the 150 Iris observations. All three models use the first three standardized features. This is a numerical consistency check on the same inputs, so predictive generalization remains a separate question.
@@ -45,4 +62,5 @@ python models.py
 The two regressions share one update because the derivative with respect to each score is prediction minus target for both losses. The intercept is the first weight.
 
 **Try it** — change the learning rate from 0.1 to 1 on the linear example. The steepest direction now overshoots the minimum. Standardize large inputs before fitting. K-means keeps an empty cluster's last center and can converge to a local minimum.
+
 
