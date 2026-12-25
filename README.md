@@ -1,5 +1,13 @@
 # Machine learning from scratch
 
+### From my taxi pricing notebook
+
+[Original notebook](https://github.com/Turqan522/MachineLearning/blob/main/Taxi_Price_pricing.ipynb) · [NumPy adaptation](taxi_regression.py)
+
+Run `python taxi_regression.py` to compare my original normal equation with batch gradient descent. Both recover an intercept of 5 and slope of 3 on a small test line. The adaptation uses seeded initialization and a learning rate chosen for this fixture. The explicit inverse requires independent columns. For ill-conditioned inputs, prefer a least-squares solver.
+
+### Model implementations
+
 Three models, one dependency. [Read the implementation](models.py) or run the numerical checks.
 
 ```sh
